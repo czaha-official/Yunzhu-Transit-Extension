@@ -304,6 +304,8 @@ public final class BlockFixtures {
         add("hitachi_vib673_button_1", () -> new Block(new HitachiVIB673Button()));
         add("hitachi_vib673_button_1_hip43", () -> new Block(new HitachiVIB673ButtonHIP43()));
         add("hitachi_hb673_button_1", () -> new Block(new HitachiHB673Button()));
+        add("hitachi_vib15_button_1", () -> new Block(new HitachiVIB15Button()));
+        add("hitachi_vib15_button_1_p14", () -> new Block(new HitachiVIB15ButtonP14()));
         add("hitachi_vib181a_button_1", () -> new Block(new HitachiVIB181AButton()));
         add("hitachi_vib182a_button_1", () -> new Block(new HitachiVIB182AButton()));
         add("hitachi_hb181a_button_1", () -> new Block(new HitachiHB181AButton()));

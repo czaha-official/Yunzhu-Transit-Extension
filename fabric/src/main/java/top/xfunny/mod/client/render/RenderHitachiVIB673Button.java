@@ -15,7 +15,6 @@ import org.mtr.mod.block.IBlock;
 import org.mtr.mod.data.IGui;
 import org.mtr.mod.render.QueuedRenderLayer;
 import org.mtr.mod.render.StoredMatrixTransformations;
-import top.xfunny.mod.block.HitachiVIB673Button;
 import top.xfunny.mod.block.base.LiftButtonsBase;
 import top.xfunny.mod.client.resource.FontList;
 import top.xfunny.mod.client.view.*;
@@ -29,7 +28,7 @@ import top.xfunny.mod.util.ReverseRendering;
 
 import java.util.Comparator;
 
-public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673Button.BlockEntity> implements DirectionHelper, IGui, IBlock {
+public class RenderHitachiVIB673Button<T extends LiftButtonsBase.BlockEntityBase> extends BlockEntityRenderer<T> implements DirectionHelper, IGui, IBlock {
 
     private static final int HOVER_COLOR = 0xAAFFFFFF;
     private static final int PRESSED_COLOR = 0xFFFFFFFF;
@@ -39,14 +38,38 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
     private static final Identifier LIGHT_UP_TEXTURE = new Identifier(top.xfunny.mod.Init.MOD_ID, "textures/block/ml_mo_up_light.png");
     private static final Identifier BUTTON_DOWN_TEXTURE = new Identifier(top.xfunny.mod.Init.MOD_ID, "textures/block/ml_mo_down.png");
     private static final Identifier LIGHT_DOWN_TEXTURE = new Identifier(top.xfunny.mod.Init.MOD_ID, "textures/block/ml_mo_down_light.png");
+    private final float floorDisplayYOffset;
+    private final float arrowYOffset;
+    private final Identifier buttonUpTexture;
+    private final Identifier lightUpTexture;
+    private final Identifier buttonDownTexture;
+    private final Identifier lightDownTexture;
     private static final BooleanProperty UNLOCKED = BooleanProperty.of("unlocked");
 
     public RenderHitachiVIB673Button(Argument dispatcher) {
+        this(dispatcher, 0);
+    }
+
+    public RenderHitachiVIB673Button(Argument dispatcher, float floorDisplayYOffset) {
+        this(dispatcher, floorDisplayYOffset, 0, BUTTON_UP_TEXTURE, LIGHT_UP_TEXTURE, BUTTON_DOWN_TEXTURE, LIGHT_DOWN_TEXTURE);
+    }
+
+    public RenderHitachiVIB673Button(Argument dispatcher, float floorDisplayYOffset, Identifier buttonUpTexture, Identifier lightUpTexture, Identifier buttonDownTexture, Identifier lightDownTexture) {
+        this(dispatcher, floorDisplayYOffset, 0, buttonUpTexture, lightUpTexture, buttonDownTexture, lightDownTexture);
+    }
+
+    public RenderHitachiVIB673Button(Argument dispatcher, float floorDisplayYOffset, float arrowYOffset, Identifier buttonUpTexture, Identifier lightUpTexture, Identifier buttonDownTexture, Identifier lightDownTexture) {
         super(dispatcher);
+        this.floorDisplayYOffset = floorDisplayYOffset;
+        this.arrowYOffset = arrowYOffset;
+        this.buttonUpTexture = buttonUpTexture;
+        this.lightUpTexture = lightUpTexture;
+        this.buttonDownTexture = buttonDownTexture;
+        this.lightDownTexture = lightDownTexture;
     }
 
     @Override
-    public void render(HitachiVIB673Button.BlockEntity blockEntity, float tickDelta, GraphicsHolder graphicsHolder1, int light, int overlay) {
+    public void render(T blockEntity, float tickDelta, GraphicsHolder graphicsHolder1, int light, int overlay) {
         final World world = blockEntity.getWorld2();
         if (world == null) {
             return;
@@ -120,7 +143,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
 
         ImageView buttonUp = new ImageView();
         buttonUp.setBasicsAttributes(world, blockPos);
-        buttonUp.setTexture(BUTTON_UP_TEXTURE);
+        buttonUp.setTexture(buttonUpTexture);
         buttonUp.setDimension(1F / 16);
         buttonUp.setGravity(Gravity.CENTER);
         buttonUp.setLight(light);
@@ -128,7 +151,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
         ButtonView buttonUpLight = new ButtonView();
         buttonUpLight.setId("up");
         buttonUpLight.setBasicsAttributes(world, blockPos, keyMapping);
-        buttonUpLight.setTexture(LIGHT_UP_TEXTURE);
+        buttonUpLight.setTexture(lightUpTexture);
         buttonUpLight.setDimension(1F / 16);
         buttonUpLight.setGravity(Gravity.CENTER);
         buttonUpLight.setLight(light);
@@ -139,7 +162,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
 
         ImageView buttonDown = new ImageView();
         buttonDown.setBasicsAttributes(world, blockPos);
-        buttonDown.setTexture(BUTTON_DOWN_TEXTURE);
+        buttonDown.setTexture(buttonDownTexture);
         buttonDown.setDimension(1F / 16);
         buttonDown.setGravity(Gravity.CENTER);
         buttonDown.setLight(light);
@@ -148,7 +171,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
         ButtonView buttonDownLight = new ButtonView();
         buttonDownLight.setId("down");
         buttonDownLight.setBasicsAttributes(world, blockPos, keyMapping);
-        buttonDownLight.setTexture(LIGHT_DOWN_TEXTURE);
+        buttonDownLight.setTexture(lightDownTexture);
         buttonDownLight.setDimension(1F / 16);
         buttonDownLight.setGravity(Gravity.CENTER);
         buttonDownLight.setLight(light);
@@ -170,7 +193,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
             line.RenderLine(holdingLinker, trackPosition);
 
 
-            HitachiVIB673Button.hasButtonsClient(trackPosition, buttonDescriptor, (floorIndex, lift) -> {
+            LiftButtonsBase.hasButtonsClient(trackPosition, buttonDescriptor, (floorIndex, lift) -> {
                 sortedPositionsAndLifts.add(new ObjectObjectImmutablePair<>(trackPosition, lift));
                 final ObjectArraySet<LiftDirection> instructionDirections = lift.hasInstruction(floorIndex);
                 instructionDirections.forEach(liftDirection -> {
@@ -205,7 +228,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
                 liftFloorDisplayView.setWidth(1.43F / 16);
                 liftFloorDisplayView.setHeight(1.7F / 16);
 
-                liftFloorDisplayView.setMargin(0.01F, 0, 0, 0);
+                liftFloorDisplayView.setMargin(0.01F, floorDisplayYOffset, 0, 0);
                 liftFloorDisplayView.setTextAlign(TextView.HorizontalTextAlign.CENTER);
                 liftFloorDisplayView.addStoredMatrixTransformations(graphicsHolder -> graphicsHolder.translate(0, 0, -SMALL_OFFSET));
                 if (liftFloorDisplayView.getTextLength() >= 3) {
@@ -225,7 +248,7 @@ public class RenderHitachiVIB673Button extends BlockEntityRenderer<HitachiVIB673
                 liftArrowView.setBasicsAttributes(world, blockPos, sortedPositionsAndLifts.get(i).right(), LiftArrowView.ArrowType.AUTO);
                 liftArrowView.setTexture(ARROW_TEXTURE);
                 liftArrowView.setDimension(0.475F / 16, 384, 512);
-                liftArrowView.setMargin(0.58F / 16, 1.35F / 16, 0, -0.2F / 16);
+                liftArrowView.setMargin(0.58F / 16, 1.35F / 16 - arrowYOffset, 0, -0.2F / 16 + arrowYOffset);
                 liftArrowView.setQueuedRenderLayer(QueuedRenderLayer.LIGHT_TRANSLUCENT);
                 if (unlocked) {
                     liftArrowView.setColor(0xFFFFFFFF);

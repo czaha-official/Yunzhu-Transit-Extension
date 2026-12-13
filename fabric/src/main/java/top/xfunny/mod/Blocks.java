@@ -325,6 +325,8 @@ public class Blocks {
     public static final BlockRegistryObject HITACHI_VIB673_BUTTON = BlockFixtures.get("hitachi_vib673_button_1");
     public static final BlockRegistryObject HITACHI_VIB673_BUTTON_HIP43 = BlockFixtures.get("hitachi_vib673_button_1_hip43");
     public static final BlockRegistryObject HITACHI_HB673_BUTTON = BlockFixtures.get("hitachi_hb673_button_1");
+    public static final BlockRegistryObject HITACHI_VIB15_BUTTON = BlockFixtures.get("hitachi_vib15_button_1");
+    public static final BlockRegistryObject HITACHI_VIB15_BUTTON_P14 = BlockFixtures.get("hitachi_vib15_button_1_p14");
     public static final BlockRegistryObject HITACHI_VIB181A_BUTTON = BlockFixtures.get("hitachi_vib181a_button_1");
     public static final BlockRegistryObject HITACHI_VIB182A_BUTTON = BlockFixtures.get("hitachi_vib182a_button_1");
     public static final BlockRegistryObject HITACHI_HB181A_BUTTON = BlockFixtures.get("hitachi_hb181a_button_1");

@@ -73,6 +73,8 @@ public class BlockEntityTypes {
     public static final BlockEntityTypeRegistryObject<HitachiVIB673Button.BlockEntity> HITACHI_VIB673_BUTTON;
     public static final BlockEntityTypeRegistryObject<HitachiVIB673ButtonHIP43.BlockEntity> HITACHI_VIB673_BUTTON_HIP43;
     public static final BlockEntityTypeRegistryObject<HitachiHB673Button.BlockEntity> HITACHI_HB673_BUTTON;
+    public static final BlockEntityTypeRegistryObject<HitachiVIB15Button.BlockEntity> HITACHI_VIB15_BUTTON;
+    public static final BlockEntityTypeRegistryObject<HitachiVIB15ButtonP14.BlockEntity> HITACHI_VIB15_BUTTON_P14;
     public static final BlockEntityTypeRegistryObject<HitachiVIB181AButton.BlockEntity> HITACHI_VIB181A_BUTTON;
     public static final BlockEntityTypeRegistryObject<HitachiVIB182AButton.BlockEntity> HITACHI_VIB182A_BUTTON;
     public static final BlockEntityTypeRegistryObject<HitachiHB181AButton.BlockEntity> HITACHI_HB181A_BUTTON;
@@ -655,6 +657,8 @@ public class BlockEntityTypes {
         HITACHI_VIB673_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib673_button_1"), HitachiVIB673Button.BlockEntity::new, Blocks.HITACHI_VIB673_BUTTON::get);
         HITACHI_VIB673_BUTTON_HIP43 = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib673_button_1_hip43"), HitachiVIB673ButtonHIP43.BlockEntity::new, Blocks.HITACHI_VIB673_BUTTON_HIP43::get);
         HITACHI_HB673_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_hb673_button_1"), HitachiHB673Button.BlockEntity::new, Blocks.HITACHI_HB673_BUTTON::get);
+        HITACHI_VIB15_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib15_button_1"), HitachiVIB15Button.BlockEntity::new, Blocks.HITACHI_VIB15_BUTTON::get);
+        HITACHI_VIB15_BUTTON_P14 = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib15_button_1_p14"), HitachiVIB15ButtonP14.BlockEntity::new, Blocks.HITACHI_VIB15_BUTTON_P14::get);
         HITACHI_VIB181A_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib181a_button_1"), HitachiVIB181AButton.BlockEntity::new, Blocks.HITACHI_VIB181A_BUTTON::get);
         HITACHI_VIB182A_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_vib182a_button_1"), HitachiVIB182AButton.BlockEntity::new, Blocks.HITACHI_VIB182A_BUTTON::get);
         HITACHI_HB181A_BUTTON = Init.REGISTRY.registerBlockEntityType(new Identifier(Init.MOD_ID, "hitachi_hb181a_button_1"), HitachiHB181AButton.BlockEntity::new, Blocks.HITACHI_HB181A_BUTTON::get);

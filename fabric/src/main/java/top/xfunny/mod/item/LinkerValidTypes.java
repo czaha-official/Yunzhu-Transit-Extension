@@ -120,6 +120,8 @@ public class LinkerValidTypes {
             HitachiVIB673Button.class,
             HitachiVIB673ButtonHIP43.class,
             HitachiHB673Button.class,
+            HitachiVIB15Button.class,
+            HitachiVIB15ButtonP14.class,
             HitachiVIB681Button.class,
             HitachiVIB676Button.class,
             HitachiVIB181AButton.class,
